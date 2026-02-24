@@ -1,0 +1,435 @@
+/* =====================================================
+   GLOBAL STYLES (Used Across Multiple Pages)
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #333;
+    position: relative;
+}
+
+/* School Logo Watermark */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../images/CCTC_logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1000px;
+    opacity: 0.07;   /* adjust if needed */
+    z-index: -1;
+}
+
+
+header {
+    background-color: #1f3c88;
+    color: white;
+    padding: 24px 40px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.container {
+    padding: 0 300px;
+}
+
+.btn {
+    background-color: #1f3c88;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #16306b;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #1f3c88;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   HOME / LANDING PAGE (home.html)
+===================================================== */
+
+body.home-page {
+    background: linear-gradient(to right, #254fcc, #92a2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    text-align: center;
+}
+
+.home-page h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.home-page p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.home-page .btn {
+    color: white;
+    background-color: #1f3c88;
+    font-size: 18px;
+}
+
+.home-page .btn:hover {
+    background-color: #92a2d1;
+    transform: scale(1.05);
+}
+
+/* =====================================================
+   ADMIN LOGIN PAGE (admin_login.html)
+===================================================== */
+
+body.login-page {
+    background: #cad5f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* use min-height instead of height */
+    padding: 20px; /* ensure small screens have space */
+}
+
+.login-box {
+    background: white;
+    padding: 2rem;          /* use rem instead of px for relative sizing */
+    width: 90%;             /* take 90% of screen width on small screens */
+    max-width: 460px;       /* don’t exceed 460px */
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1f3c88;
+}
+
+.login-box input {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.login-box button {
+    width: 100%;
+    background-color: #1f3c88;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #92a2d1;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================================
+   ADMIN DASHBOARD (admin_dashboard.html)
+===================================================== */
+
+body.dashboard-page {
+    background-color: #cad5f0;
+}
+
+header a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    background-color: #92a2d1;
+    padding: 10px 20px;
+    border-radius: 6px;
+    float: right;
+    margin-top: -50px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 30px 0;
+    border-left: 5px solid #1f3c88;
+    padding-left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.event-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.2s;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.event-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1f3c88;
+}
+
+.event-info {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 16px;
+    border-radius: 20px;
+    background-color: #e3e7f1;
+    color: #1f3c88;
+    margin-top: 10px;
+}
+
+.department {
+    background-color: #e8f6f0;
+    color: #117a65;
+}
+
+.bottom-contents {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn1 {
+    background-color: #1f3c88;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+}
+
+.event-actions a {
+    background-color: #2980b9;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.btn2:hover {
+    background-color: #16306b;
+}
+
+.no-events {
+    background-color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    margin-top: 40px;
+}
+
+/* =====================================================
+   CREATE / EDIT / DELETE PAGES
+===================================================== */
+
+.form-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.form-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-left: 5px solid #1f3c88;
+    padding-left: 12px;
+}
+
+.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: #1f3c88;
+}
+
+
+/* =====================================================
+   RESPONSIVE LAYOUTS
+===================================================== */
+
+/* CONTAINER ADJUSTMENT */
+.container {
+    padding: 0 20px; /* default for mobile */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+header {
+    padding: 20px 50px;
+}
+header h1 {
+    font-size: 22px;
+}
+
+/* HOME PAGE */
+.home-page h1 {
+    font-size: 32px;
+}
+.home-page p {
+    font-size: 16px;
+}
+
+/* LOGIN BOX */
+.login-box {
+    padding: 30px;
+}
+
+/* FORM CARD */
+.form-card {
+    width: 95%;
+    max-width: 700px;
+    padding: 20px;
+}
+
+/* EVENT GRID */
+.event-grid {
+    grid-template-columns: 1fr; /* default mobile: 1 column */
+}
+
+/* BUTTONS */
+.btn, .btn1, .btn2 {
+    font-size: 14px;
+    padding: 10px 16px;
+}
+
+/* MEDIA QUERIES */
+
+@media (max-width: 400px) {
+    .login-box {
+        padding: 1.5rem;   /* reduce padding on very small screens */
+    }
+    .home-page .btn {
+      font-size: 14px;
+    }
+}
+
+/* Tablet / Medium screens */
+@media (min-width: 600px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .home-page h1 {
+        font-size: 36px;
+    }
+    .home-page p {
+        font-size: 17px;
+    }
+    .home-page .btn {
+      font-size: 16px;
+    }
+}
+
+/* Desktop / Large screens */
+@media (min-width: 992px) {
+    .event-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .home-page h1 {
+        font-size: 42px;
+    }
+    .home-page p {
+        font-size: 18px;
+    }
+    .home-page .btn {
+      font-size: 18px;
+    }
+    .container {
+        padding: 0 50px;
+    }
+}
+
+/* Extra Large screens */
+@media (min-width: 1200px) {
+    .container {
+        padding: 0;
+    }
+}

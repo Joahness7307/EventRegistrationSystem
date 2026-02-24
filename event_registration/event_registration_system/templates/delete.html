@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Event</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+</header>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-title">Delete Event</div>
+
+        <p>Are you sure you want to delete the event: <strong>{{ event.name }}</strong>?</p>
+
+        <form action="{% url 'delete_event' event.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background-color:#c0392b;">Delete</button>
+            <a href="{% url 'admin_dashboard' %}" class="btn" style="background-color:#1f3c88;">Cancel</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

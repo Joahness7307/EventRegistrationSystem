@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+</header>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-title">Edit Event</div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label for="id_name">Event Name</label>
+            <input type="text" name="name" id="id_name" value="{{ event.name }}" required>
+
+            <label for="id_date">Event Date</label>
+            <input type="datetime-local" name="date" id="id_date" value="{{ event.date|date:'Y-m-d\\TH:i' }}" required>
+
+            <label for="id_location">Location</label>
+            <input type="text" name="location" id="id_location" value="{{ event.location }}" required>
+
+            <label for="id_audience">Target Audience</label>
+            <select name="audience" id="id_audience" required>
+                <option value="ALL" {% if event.audience == 'ALL' %}selected{% endif %}>All Students & Teachers</option>
+                <option value="SR_HIGH" {% if event.audience == 'SR_HIGH' %}selected{% endif %}>Senior High Students</option>
+                <option value="COLLEGE" {% if event.audience == 'COLLEGE' %}selected{% endif %}>College Students</option>
+                <option value="TEACHERS" {% if event.audience == 'TEACHERS' %}selected{% endif %}>Teachers</option>
+            </select>
+
+            <label for="id_sr_high_strand">Senior High Strand (optional)</label>
+            <input type="text" name="sr_high_strand" id="id_sr_high_strand" value="{{ event.sr_high_strand }}">
+
+            <label for="id_college_department">College Department (optional)</label>
+            <input type="text" name="college_department" id="id_college_department" value="{{ event.college_department }}">
+
+            <button type="submit" class="btn">Update Event</button>
+        </form>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-link">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

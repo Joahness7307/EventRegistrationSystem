@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Event</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<body>
+
+<header>
+    <h1>Admin Panel</h1>
+</header>
+
+<div class="container">
+    <div class="form-card">
+        <div class="form-title">Add New Event</div>
+
+    <form action="{% url 'create_event' %}" method="POST">
+        {% csrf_token %}
+
+        <label for="id_name">Event Name</label>
+        <input type="text" name="name" id="id_name" required>
+
+        <label for="id_date">Event Date & Time</label>
+        <input type="datetime-local" name="date" id="id_date" required>
+
+        <label for="id_location">Location</label>
+        <input type="text" name="location" id="id_location" required>
+
+        <label for="id_audience">Target Audience</label>
+        <select name="audience" id="id_audience" required>
+            <option value="">Select Audience</option>
+            <option value="ALL">All</option>
+            <option value="SR_HIGH">Senior High Students</option>
+            <option value="COLLEGE">College Students</option>
+            <option value="TEACHER">Teachers</option>
+        </select>
+
+        <div class="form-group" id="sr-high-strand-group" style="display:none;">
+            <label for="id_sr_high_strand">Senior High Strand</label>
+            <select name="sr_high_strand" id="id_sr_high_strand">
+                <option value="">Select Strand</option>
+                <option value="ABM">ABM</option>
+                <option value="TVL">TVL</option>
+                <option value="STEM">STEM</option>
+                <option value="HUMSS">HUMSS</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="college-department-group" style="display:none;">
+            <label for="id_college_department">College Department</label>
+            <select name="college_department" id="id_college_department">
+                <option value="">Select Department</option>
+                <option value="BSIT">Bachelor of Science in Information Technology</option>
+                <option value="BSHM">Bachelor of Science in Hospitality Management</option>
+                <option value="Education">Education</option>
+                <option value="BSENTREP">Bachelor of Science in Entrepreneurship</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Create Event</button>
+    </form>
+
+<script>
+    const audienceSelect = document.getElementById("id_audience");
+    const srStrandGroup = document.getElementById("sr-high-strand-group");
+    const collegeDeptGroup = document.getElementById("college-department-group");
+
+    function toggleFields() {
+        srStrandGroup.style.display = "none";
+        collegeDeptGroup.style.display = "none";
+
+        if (audienceSelect.value === "SR_HIGH") {
+            srStrandGroup.style.display = "block";
+        } else if (audienceSelect.value === "COLLEGE") {
+            collegeDeptGroup.style.display = "block";
+        }
+    }
+
+    audienceSelect.addEventListener("change", toggleFields);
+    toggleFields(); // initialize on page load
+</script>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-link">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

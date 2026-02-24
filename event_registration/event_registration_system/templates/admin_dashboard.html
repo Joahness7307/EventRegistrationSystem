@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<body class="dashboard-page">
+
+<header>
+    <h1>Event Registration System</h1>
+    <p>View and register for upcoming school events</p>
+    <a href="{% url 'admin_logout' %}">Logout</a>
+</header>
+
+<div class="container">
+    <div class="section-title">Upcoming Events
+      <a href="{% url 'create' %}"><button class="btn1">&#43; Add Event</button></a>
+    </div>
+
+    {% if events %}
+        <div class="event-grid">
+            {% for event in events %}
+                <div class="event-card">
+                    <div class="event-title">{{ event.name }}</div>
+
+                    <div class="event-info">
+                        📅 <strong>Date & Time:</strong> {{ event.date|date:"M d, Y H:i" }}
+                    </div>
+
+                    <div class="event-info">
+                        📍 <strong>Location:</strong> {{ event.location }}
+                    </div>
+
+                    <div class="event-info">
+                      🎯 <strong>Audience:</strong> {{ event.get_audience_display }}
+                    </div>
+
+                    <div class="bottom-contents">
+                        <div class="event-info">
+                            {% if event.sr_high_strand %}
+                                <span class="badge department">Strand: {{ event.sr_high_strand }}</span>
+                            {% endif %}
+
+                            {% if event.college_department %}
+                                <span class="badge department">Department: {{ event.college_department }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="event-actions">
+                            <a href="{% url 'edit_event' event.id %}" class="btn2">Edit</a>
+                            <a href="{% url 'delete_event' event.id %}" class="btn2" style="background-color:#c0392b;">Delete</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+    {% else %}
+        <div class="no-events">
+            No events available at the moment.
+            <br><br>
+            <a href="{% url 'create' %}"><button class="btn1">Create Event</button></a>
+        </div>
+    {% endif %}
+</div>
+
+<footer>
+   
+</footer>
+
+</body>
+</html>

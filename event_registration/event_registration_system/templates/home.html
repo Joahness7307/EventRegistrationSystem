@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<body class="home-page">
+
+    <div class="container">
+        <h1>Event Registration System</h1>
+        <p>Manage and organize school events efficiently.</p>
+
+        <a href="{% url 'admin_login' %}" class="btn">
+            Get Started
+        </a>
+    </div>
+
+</body>
+</html>
